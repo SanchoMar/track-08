@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-obsidian: #0c0c0e;
+    --bg-surface: #141418;
+    --ink-ivory: #ece8df;
+    --ink-muted: #8a867e;
+    --accent-amber: #d48a3b;
+  }
+
+  html {
+    background-color: #0c0c0e;
+    color: #ece8df;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #0c0c0e;
+  }
+
+  ::selection {
+    background-color: #d48a3b;
+    color: #0c0c0e;
+  }
+}
+
+.font-display {
+  font-family: 'Syne', 'Inter', sans-serif;
+}
+
+.font-mono-tech {
+  font-family: 'IBM Plex Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Тонкое аналоговое зерно плёнки поверх тёмного фона */
+.analog-grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-vinyl-spin {
+  animation: spinSlow 9s linear infinite;
+}
